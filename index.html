@@ -176,7 +176,7 @@ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='M
 const can='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const bytes=k=>Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 let reg,on=false;
-const worker=async()=>{reg??=await navigator.serviceWorker.register('sw.js');return navigator.serviceWorker.ready};
+const worker=async()=>{reg??=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});return navigator.serviceWorker.ready};
 function card(){
   $('turn').hidden=on; $('off').hidden=!on; if(on)return;
   $('ios').hidden=true; $('on').hidden=false;
@@ -212,14 +212,14 @@ $('on').onclick=async()=>{
 };
 $('off').onclick=async()=>{try{await leave();wants(false);say('Notifications are off for this device')}catch{say("Couldn't turn them off. Try again.")}card()};
 if(can)navigator.serviceWorker.addEventListener('message',e=>{
-  const {message,at,emoji}=e.data;
+  const {message,at}=e.data;
   if(message){
     const li=document.createElement('li'),t=document.createElement('small');
     li.textContent=message;t.textContent=new Date(at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
     li.append(t);$('log').prepend(li);$('none').hidden=true;
     while($('log').children.length>8)$('log').lastChild.remove();
   }
-  if(document.hidden)later=emoji;else shower(emoji);
+  unseen();
 });
 
 async function check(){
@@ -230,20 +230,35 @@ async function check(){
 
 // Emoji shower
 const EMOJIS=['💙','🐙','😘','🥰','🫧','⭐','🌸','🎉','😂','🍕'], isEmoji=/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u;
-let last=0,later=null;
-function shower(list){
+let last=0;
+function shower(list,mine){
   if(!Array.isArray(list))return;
   list=list.filter(e=>typeof e==='string'&&e.length<=24&&isEmoji.test(e)).slice(0,4);
-  if(!list.length||Date.now()-last<1200||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(!list.length||(!mine&&Date.now()-last<4000))return;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   last=Date.now();
   const box=document.createElement('div'),H=innerHeight+160;box.className='rain';box.setAttribute('aria-hidden','true');document.body.append(box);
   for(let i=0;i<48;i++){
     const d=document.createElement('span'),x=Math.random()*120-60,turn=Math.random()*360-180;
     d.textContent=list[i%list.length];d.style.left=Math.random()*96+'%';d.style.fontSize=24+Math.random()*30+'px';box.append(d);
+    if(calm){ // no falling when the device asks for less motion: the emojis just fade in and out
+      d.style.top=Math.random()*90+'%';d.animate([{opacity:0},{opacity:1,offset:.3},{opacity:1,offset:.7},{opacity:0}],{duration:3500,delay:Math.random()*800,fill:'both'});continue;
+    }
     d.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${x}px,${H}px) rotate(${turn}deg)`}],{duration:2200+Math.random()*1800,delay:Math.random()*1600,easing:'cubic-bezier(.4,.1,.8,.9)',fill:'both'});
   }
   setTimeout(()=>box.remove(),5800);
 }
+// Hearts that arrived while nobody was looking wait here until the page is on screen
+async function unseen(){
+  if(document.hidden||!('caches' in window))return;
+  try{
+    const c=await caches.open('psst'),r=await c.match('unseen');
+    if(!r)return;
+    await c.delete('unseen');const list=await r.json();
+    setTimeout(()=>shower(list),350);
+  }catch(e){console.error(e)}
+}
+for(const x of ['focus','pageshow'])addEventListener(x,unseen);
 const picked=new Set((me.emoji||['💙']).slice(0,4)), extra=(me.extra||[]).slice(0,6);
 function drawEmojis(){
   $('emos').querySelectorAll('button').forEach(b=>b.remove());
@@ -276,7 +291,7 @@ async function send(){
   busy=true;$('boop').setAttribute('aria-disabled','true');say('Sending…');
   try{
     const d=await api('boop',{message:$('msg').value.trim(),emoji:[...picked]});
-    if(d.sent){say('Heart sent!');$('msg').value='';$('boop').classList.add('yay');shower(picked.size?[...picked]:['💙']);navigator.vibrate?.(40)}
+    if(d.sent){say('Heart sent!');$('msg').value='';$('boop').classList.add('yay');shower(picked.size?[...picked]:['💙'],true);navigator.vibrate?.(40)}
     else if(!d.ready)say(me.side===1?'Nobody is connected yet. Send them your link below first.':'They need to turn on notifications first.');
     else say("That didn't reach their phone. Try again in a minute.");
     check();
@@ -303,12 +318,16 @@ $('fresh').onclick=async()=>{
   b.textContent='New link made';setTimeout(()=>b.textContent='Start over with a new link',1800);
 };
 addEventListener('hashchange',()=>location.reload());
-addEventListener('visibilitychange',()=>{if(!document.hidden){check();if(later){shower(later);later=null}}});
+addEventListener('visibilitychange',()=>{if(!document.hidden){check();unseen()}});
 
 showLink();card();check();
 // Opened by tapping a notification
 const from=new URLSearchParams(location.search).get('shower');
-if(from){try{shower(JSON.parse(from))}catch{}history.replaceState(null,'',base+location.hash)}
+if(from){
+  let list;try{list=JSON.parse(from)}catch{}
+  if('caches' in window)caches.open('psst').then(c=>c.put('unseen',new Response(JSON.stringify(list||['💙'])))).then(unseen,()=>shower(list));else shower(list);
+  history.replaceState(null,'',base+location.hash);
+}else unseen();
 if(can&&Notification.permission==='granted'&&!me.off)join().catch(console.error).finally(card);
 }
 </script>
