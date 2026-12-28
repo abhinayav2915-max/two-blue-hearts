@@ -6,6 +6,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Press the blue heart to send a notification to someone's phone.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232456f5' d='M12 21C1 14 2 4 8 4c2 0 4 2 4 4 0-2 2-4 4-4 6 0 7 10-4 17z'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Psst">
+<meta name="theme-color" content="#bdeaff">
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#12265e;--heart:#2456f5;--pink:#ffb0cd;--foam:#eaf7ff}
@@ -42,6 +47,9 @@ button,.btn{cursor:pointer}
 .picks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .picks button{background:var(--foam)}
 .picks button:hover{background:#fff}
+.turn{max-width:560px;margin:16px auto 0;background:#fff;border-radius:28px;padding:18px 20px}
+.turn p{margin:0 0 12px}.turn button{background:var(--heart);color:#fff}.turn button:hover{background:#1a43cf}
+.turn ol{text-align:left;margin:0;padding-left:1.4em}
 #status{min-height:1.6em;margin-top:14px;font-weight:700}
 .fly{position:absolute;width:30px;pointer-events:none;animation:fly 1.5s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),-340px) rotate(var(--r)) scale(1.5);opacity:0}}
@@ -53,6 +61,8 @@ button,.btn{cursor:pointer}
   <i class="bub" style="width:46px;height:46px;left:6%;top:34%"></i><i class="bub" style="width:22px;height:22px;left:14%;top:22%"></i><i class="bub" style="width:30px;height:30px;right:9%;top:28%"></i><i class="bub" style="width:64px;height:64px;right:4%;top:48%"></i><i class="bub" style="width:18px;height:18px;left:11%;top:58%"></i>
   <h1>Psst</h1>
   <p>Press the heart to send a notification to their phone.</p>
+  <div class="turn" id="turn" hidden><p id="why"></p><button id="on">Turn on notifications</button>
+    <ol id="ios" hidden><li>Tap the Share button in Safari</li><li>Choose Add to Home Screen</li><li>Open Psst from your Home Screen and tap Turn on notifications</li></ol></div>
   <button id="boop" aria-label="Send a heart">
     <svg viewBox="0 0 400 372" aria-hidden="true">
       <defs><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffcfe0"/><stop offset="1" stop-color="#ff9fc3"/></linearGradient>
@@ -88,131 +98,165 @@ button,.btn{cursor:pointer}
 h2{font-size:clamp(23px,4vw,31px)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;list-style:none;padding:0;margin:24px 0 0}
 .steps h3{margin:0 0 4px;font-size:18px}.steps p{margin:0 0 12px}
-.code{display:block;font:700 15px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#dff1ff;border-radius:14px;padding:12px 14px;margin-bottom:10px;overflow-wrap:anywhere;user-select:all}
 .go{background:var(--heart);color:#fff}.go:hover{background:#1a43cf}
-a{color:#1a43cf;font-weight:700}
+#url{display:block;width:100%;background:#dff1ff;border-radius:14px;margin-bottom:10px}
 .back{background:#2f7be8;color:#fff;padding:44px 16px 56px}
 .back .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px}
-.back a{color:#fff}.back .code{color:var(--ink)}
 .back button{background:#fff;color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 #log{list-style:none;padding:0;margin:14px 0 0}#log li{background:#fff;color:var(--ink);border-radius:6px 22px 22px 22px;padding:10px 16px;margin-bottom:10px;overflow-wrap:anywhere}#log small{display:block;font-size:13px;color:#46568a}
-.tiny{font-size:14px}
 </style>
 <section class="white"><div class="in">
-  <h2>Get their phone ready, just once</h2>
+  <h2>Connect with them, just once</h2>
   <ol class="steps">
-    <li><h3>They install ntfy</h3><p>It's the free app that shows your hearts, even when this page is closed.</p><p><a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a> &nbsp; <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a></p></li>
-    <li><h3>They add this secret code</h3><p>In ntfy: tap +, paste the code as the topic, then subscribe and allow notifications.</p><code class="code" id="theirs"></code><button class="go" data-copy="theirs">Copy their code</button></li>
-    <li><h3>You press the heart</h3><p>It pops up on their phone. Several people can add the same code, and all of them get it.</p></li>
+    <li><h3>Send them this link</h3><p>Send it privately. It joins your two hearts together.</p><input id="url" readonly aria-label="Your private link"><button class="go" id="link">Copy the link</button></li>
+    <li><h3>They turn on notifications</h3><p>They open the link and tap the button at the top. On an iPhone, they first add the page to their Home Screen.</p></li>
+    <li><h3>You press the heart</h3><p>It pops up on their phone, even when the page is closed. They can boop you back the same way.</p></li>
   </ol>
+  <p id="ready" role="status"></p>
 </div></section>
 
 <section class="back"><div class="in">
   <div>
-    <h2>Let them send hearts back</h2>
-    <p>Add your own code in ntfy on your phone. Then send them the page link, and their heart will reach you.</p>
-    <code class="code" id="mine"></code>
-    <div class="row"><button data-copy="mine">Copy my code</button><button id="link">Copy page link for them</button></div>
-    <p class="tiny" id="local" hidden>The page link works after you put this page online, for example on GitHub Pages. Their code above already works now.</p>
-    <p class="tiny">Anyone who has a code can read and send its messages, so keep codes private and don't write secrets.</p>
-    <button id="fresh">Make new codes</button>
+    <h2>Hearts for you</h2>
+    <p id="none">Hearts that arrive while this page is open also appear here.</p>
+    <ul id="log"></ul>
   </div>
   <div>
-    <h2>Hearts for you</h2>
-    <p id="none">Nothing yet. While this page is open, hearts from them appear here.</p>
-    <ul id="log"></ul>
-    <button id="alerts" hidden>Also show alerts on this device</button>
+    <h2>Keep it between you</h2>
+    <p>Anyone who has your link can send hearts and receive them, so share it only with people you trust.</p>
+    <div class="row"><button id="off" hidden>Turn off notifications here</button><button id="fresh">Start over with a new link</button></div>
   </div>
 </div></section>
 </main>
 
 <script>
 {
-const SERVER='https://ntfy.sh', $=id=>document.getElementById(id);
+const API='https://kryvujyopmcvwkrbzyxu.supabase.co/functions/v1/psst', $=id=>document.getElementById(id);
 const PICKS=['Thinking of you','Drink some water','Call me when free','Good morning','Sending a hug'];
-const DEFAULT='A little blue heart for you';
 const load=()=>{try{return JSON.parse(localStorage.psst)}catch{return null}};
 const save=()=>{try{localStorage.psst=JSON.stringify(me)}catch{}};
 const make=()=>({code:'heart-'+[...crypto.getRandomValues(new Uint8Array(16))].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join(''),side:1});
+const base=location.href.split('#')[0];
 
-// The link holds the pair's code. Whoever opens it becomes side 2, so each side only hears the other.
+// Whoever opens the shared link becomes side 2, so each side only gets the other's hearts.
+// "-me" keeps the owner's side when an iPhone saves the page to the Home Screen.
 let me=load();
-const inLink=location.hash.match(/^#(heart-[a-z0-9]{16})$/);
-if(inLink&&me?.code!==inLink[1])me={code:inLink[1],side:2};
+const inLink=location.hash.match(/^#(heart-[a-z0-9]{16})(-me)?$/);
+if(inLink&&me?.code!==inLink[1])me={code:inLink[1],side:inLink[2]?1:2};
 if(!me?.code)me=make();
 save();
-const topic=side=>me.code+'-'+side, their=()=>topic(3-me.side), mine=()=>topic(me.side);
-const pageLink=()=>location.href.split('#')[0]+'#'+me.code;
 const say=t=>$('status').textContent=t;
 
-let live;
-function show(){
-  $('theirs').textContent=their(); $('mine').textContent=mine();
-  live?.close();
-  live=new EventSource(`${SERVER}/${mine()}/sse`);
-  live.onmessage=e=>{
-    let m; try{m=JSON.parse(e.data)}catch{return}
-    if(m.event!=='message')return;
-    const li=document.createElement('li'), t=document.createElement('small');
-    li.textContent=m.message; t.textContent=new Date(m.time*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-    li.append(t); $('log').prepend(li); $('none').hidden=true;
-    while($('log').children.length>8)$('log').lastChild.remove();
-    hearts();
-    try{if(Notification.permission==='granted')new Notification('Psst',{body:m.message})}catch{}
-  };
+async function api(what,more){
+  const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({do:what,room:me.code,side:me.side,...more}),signal:AbortSignal.timeout(20000)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(d.error||'error'),{status:r.status});
+  return d;
+}
+
+// Notifications on this device
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const can='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const bytes=k=>Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+let reg,on=false;
+const worker=async()=>{reg??=await navigator.serviceWorker.register('sw.js');return navigator.serviceWorker.ready};
+function card(){
+  $('turn').hidden=on; $('off').hidden=!on; if(on)return;
+  $('ios').hidden=true; $('on').hidden=false;
+  if(can){
+    if(Notification.permission==='denied'){$('why').textContent="Notifications are blocked for this page. Allow them in your browser's site settings, then reload.";$('on').hidden=true}
+    else $('why').textContent=me.side===2?'Someone wants to send you hearts. Turn on notifications so they reach you.':'Turn on notifications so their hearts reach you too.';
+  }else if(ios){
+    $('why').textContent='On an iPhone or iPad, add this page to your Home Screen first:';$('on').hidden=true;$('ios').hidden=false;
+    if(me.side===1)history.replaceState(null,'',base+'#'+me.code+'-me');
+  }else{$('why').textContent="This browser can't get notifications. Open this link in Chrome, Edge or Firefox instead.";$('on').hidden=true}
+}
+async function join(){
+  const w=await worker(), {key}=await api('key');
+  let sub=await w.pushManager.getSubscription();
+  if(sub){const old=sub.options?.applicationServerKey;
+    if(old&&btoa(String.fromCharCode(...new Uint8Array(old)))!==btoa(String.fromCharCode(...bytes(key)))){await sub.unsubscribe();sub=null}}
+  sub??=await w.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(key)});
+  await api('join',{sub:sub.toJSON()});
+  on=true;
+}
+async function leave(){
+  const sub=can&&await (await worker()).pushManager.getSubscription();
+  if(sub){await api('leave',{endpoint:sub.endpoint});await sub.unsubscribe()}
+  on=false;
+}
+const wants=v=>{me.off=!v;save()};
+$('on').onclick=async()=>{
+  $('on').disabled=true;
+  try{
+    if(await Notification.requestPermission()==='granted'){wants(true);await join();say('Notifications are on for this device')}
+  }catch(e){console.error(e);say("Couldn't turn on notifications. Check your internet and try again.")}
+  $('on').disabled=false;card();
+};
+$('off').onclick=async()=>{try{await leave();wants(false);say('Notifications are off for this device')}catch{say("Couldn't turn them off. Try again.")}card()};
+if(can)navigator.serviceWorker.addEventListener('message',e=>{
+  const li=document.createElement('li'),t=document.createElement('small');
+  li.textContent=e.data.message;t.textContent=new Date(e.data.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+  li.append(t);$('log').prepend(li);$('none').hidden=true;
+  while($('log').children.length>8)$('log').lastChild.remove();
+  hearts();
+});
+
+async function check(){
+  try{const n=(await api('status')).ready;
+    $('ready').textContent=n?(n===1?'Connected: 1 device will get your hearts.':`Connected: ${n} devices will get your hearts.`):'Nobody is connected yet.';
+  }catch{$('ready').textContent=''}
 }
 
 function hearts(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const sea=document.querySelector('.sea'), b=$('boop');
+  const sea=document.querySelector('.sea'),b=$('boop');
   for(let i=0;i<10;i++){
-    const h=document.createElement('div'); h.className='fly';
+    const h=document.createElement('div');h.className='fly';
     h.innerHTML='<svg viewBox="0 0 24 24"><path fill="#2456f5" stroke="#fff" stroke-width="1.5" d="M12 21C1 14 2 4 8 4c2 0 4 2 4 4 0-2 2-4 4-4 6 0 7 10-4 17z"/></svg>';
     h.style.cssText=`left:calc(50% - 15px);top:${b.offsetTop+b.offsetHeight*.6}px;--x:${Math.random()*320-160}px;--r:${Math.random()*80-40}deg;animation-delay:${i*50}ms`;
-    sea.append(h); setTimeout(()=>h.remove(),2200);
+    sea.append(h);setTimeout(()=>h.remove(),2200);
   }
 }
 
 let busy=false;
 async function send(){
   if(busy)return;
-  busy=true; $('boop').setAttribute('aria-disabled','true'); say('Sending…');
-  const body={topic:their(),title:'Psst',message:$('msg').value.trim()||DEFAULT,tags:['blue_heart'],priority:4};
-  if(location.protocol==='https:')body.click=pageLink();
+  busy=true;$('boop').setAttribute('aria-disabled','true');say('Sending…');
   try{
-    const r=await fetch(SERVER,{method:'POST',body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
-    if(r.status===429)say('Too many hearts for now. Wait a little and try again.');
-    else if(!r.ok)say(`That didn't send (error ${r.status}). Try again.`);
-    else{say('Heart sent!'); $('msg').value=''; $('boop').classList.add('yay'); hearts(); navigator.vibrate?.(40)}
-  }catch{say("That didn't send. Check your internet and try again.")}
+    const d=await api('boop',{message:$('msg').value.trim()});
+    if(d.sent){say('Heart sent!');$('msg').value='';$('boop').classList.add('yay');hearts();navigator.vibrate?.(40)}
+    else if(!d.ready)say(me.side===1?'Nobody is connected yet. Send them your link below first.':'They need to turn on notifications first.');
+    else say("That didn't reach their phone. Try again in a minute.");
+    check();
+  }catch(e){say(e.status===429?'Too many hearts at once. Wait a little and try again.':"That didn't send. Check your internet and try again.")}
   setTimeout(()=>{busy=false;$('boop').removeAttribute('aria-disabled');$('boop').classList.remove('yay')},2000);
 }
 $('boop').onclick=send;
 $('msg').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)send()};
 for(const p of PICKS){const b=document.createElement('button');b.textContent=p;b.onclick=()=>{$('msg').value=p;say('Now press the heart')};$('picks').append(b)}
 
-async function copy(btn,text){
-  const was=btn.dataset.was??=btn.textContent;
-  try{await navigator.clipboard.writeText(text);btn.textContent='Copied!'}catch{btn.textContent='Select the code to copy it'}
-  setTimeout(()=>btn.textContent=was,1800);
-}
-document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b,$(b.dataset.copy).textContent));
-$('link').onclick=()=>copy($('link'),pageLink());
-if(location.protocol==='file:'){$('local').hidden=false;$('link').hidden=true}
-
-let sure;
-$('fresh').onclick=()=>{
-  const b=$('fresh');
-  if(!sure){b.textContent='Old codes will stop working here. Tap again';sure=setTimeout(()=>{sure=0;b.textContent='Make new codes'},4000);return}
-  clearTimeout(sure);sure=0;me=make();save();history.replaceState(null,'',location.href.split('#')[0]);show();b.textContent='New codes made';setTimeout(()=>b.textContent='Make new codes',1800);
+const showLink=()=>$('url').value=base+'#'+me.code;
+$('link').onclick=async()=>{
+  const b=$('link');
+  try{await navigator.clipboard.writeText($('url').value);b.textContent='Copied!'}catch{$('url').select();b.textContent='Copy the selected link'}
+  setTimeout(()=>b.textContent='Copy the link',1800);
 };
-if('Notification' in window&&Notification.permission==='default'){
-  $('alerts').hidden=false;
-  $('alerts').onclick=async()=>{await Notification.requestPermission();$('alerts').hidden=true};
-}
+let sure;
+$('fresh').onclick=async()=>{
+  const b=$('fresh');
+  if(!sure){b.textContent='This disconnects you both. Tap again';sure=setTimeout(()=>{sure=0;b.textContent='Start over with a new link'},4000);return}
+  clearTimeout(sure);sure=0;
+  try{await leave()}catch{b.textContent='Start over with a new link';say("Couldn't start over. Check your internet and try again.");return}
+  me=make();save();history.replaceState(null,'',base);showLink();card();check();
+  b.textContent='New link made';setTimeout(()=>b.textContent='Start over with a new link',1800);
+};
 addEventListener('hashchange',()=>location.reload());
-show();
+addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+
+showLink();card();check();
+if(can&&Notification.permission==='granted'&&!me.off)join().catch(console.error).finally(card);
 }
 </script>
 </body>
