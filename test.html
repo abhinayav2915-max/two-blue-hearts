@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Psst test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#161d4d">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#12265e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#161d4d,#2a347f 40%,#5a57b4) #2a347f;min-height:100vh;color:#fff;font:500 16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:26px 16px 60px}
+h1{font:400 clamp(28px,7vw,40px)/1.15 "Mochiy Pop One",sans-serif;margin:16px 0 8px}
+a{color:#fff;font-weight:700}p{margin:0 0 14px}
+button{font:700 16px/1.25 "M PLUS Rounded 1c",system-ui,sans-serif;min-height:46px;border:0;border-radius:23px;padding:11px 20px;background:#2456f5;color:#fff;cursor:pointer}
+button.b{background:#eaf7ff;color:var(--ink)}button:disabled{opacity:.6}
+:focus-visible{outline:4px solid #ffb0cd;outline-offset:3px}[hidden]{display:none!important}
+ul{list-style:none;padding:0;margin:20px 0}
+li{background:#ffffff1f;border-radius:18px;padding:12px 16px;margin-bottom:9px;display:grid;grid-template-columns:92px 1fr;gap:4px 12px;overflow-wrap:anywhere}
+li b{color:#ffd3e4}li.ok b{color:#a8f0dc}li.bad b{color:#ffc9a0}
+.card{background:#fff;color:var(--ink);border-radius:26px;padding:20px;margin-top:18px}.card h2{font:400 21px/1.2 "Mochiy Pop One",sans-serif;margin:0 0 8px}.card ol{margin:0 0 14px;padding-left:1.3em}.card li{all:revert;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body><main>
+<a href="./">Back to Psst</a>
+<h1>Check this device</h1>
+<p>This checks every step a boop takes to reach you. The test only goes to this device.</p>
+<div class="row"><button id="go">Run the test</button><button id="fix" class="b">Repair notifications</button></div>
+<ul id="list" aria-live="polite"></ul>
+<div class="card" id="ask" hidden><h2>Did you see a test notification?</h2><p>Pull down your notifications and look for one from Psst or Chrome.</p><div class="row"><button id="yes">Yes</button><button id="spam" class="b">It says possible spam</button><button id="no" class="b">No, nothing</button></div></div>
+<div class="card" id="tip" hidden></div>
+</main>
+<script src="people.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id), API='https://kryvujyopmcvwkrbzyxu.supabase.co/functions/v1/psst', st=Psst.load();
+const bytes=k=>Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const row=(state,text)=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');li.className=state;b.textContent=state==='ok'?'Good':state==='bad'?'Problem':'Note';s.textContent=text;li.append(b,s);$('list').append(li)};
+const tip=(title,steps)=>{const h=document.createElement('h2'),o=document.createElement('ol');h.textContent=title;for(const x of steps){const l=document.createElement('li');l.textContent=x;o.append(l)}$('tip').replaceChildren(h,o);$('tip').hidden=false};
+const api=async b=>{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),signal:AbortSignal.timeout(20000)});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||r.status),{status:r.status});return d};
+const waiting=new Map();
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const f=waiting.get(e.data.at);if(f)f();else if(e.data.at)waiting.set(e.data.at,true)});
+const SETTINGS=['Open your phone Settings, then Apps, then Chrome, then Notifications.','Turn on notifications for Chrome, and for the Psst site in the list below it.','Set the Psst site to Default or Alert, not Silent.','Turn off Do Not Disturb, then run the test again.'];
+
+async function subscribe(fresh){
+  await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+  const w=await navigator.serviceWorker.ready,{key}=await api({do:'key'});
+  let sub=await w.pushManager.getSubscription();
+  if(sub&&fresh){await Promise.allSettled(st.people.map(p=>api({do:'leave',room:p.code,side:p.side,endpoint:sub.endpoint})));await sub.unsubscribe();sub=null}
+  sub??=await w.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(key)});
+  const done=await Promise.allSettled(st.people.map(p=>api({do:'join',room:p.code,side:p.side,sub:sub.toJSON()})));
+  if(!done.some(d=>d.status==='fulfilled'))throw done[0].reason;
+  st.off=false;Psst.save(st);
+  return sub;
+}
+async function run(fresh){
+  $('list').replaceChildren();$('ask').hidden=$('tip').hidden=true;$('go').disabled=$('fix').disabled=true;
+  try{await steps(fresh)}catch(e){console.error(e);row('bad',"The test stopped: "+(e.message||e)+'. Check your internet and try again.')}
+  $('go').disabled=$('fix').disabled=false;
+}
+async function steps(fresh){
+  if(!('serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window)){
+    row('bad',"This browser can't get notifications.");
+    return tip('Open Psst in Chrome',['If you opened the link inside Instagram or WhatsApp, open it in Chrome instead.','On an iPhone, add Psst to your Home Screen and open it from there.']);
+  }
+  row('ok','This browser can get notifications.');
+  if(!st.people.length){row('bad',"This browser isn't connected to anyone.");return tip('Open your Psst link here',['Psst remembers people separately in each browser.','Open the link you were sent, or your own Psst page, in this browser.','Then come back and run the test.'])}
+  let perm=Notification.permission;if(perm==='default')perm=await Notification.requestPermission();
+  if(perm!=='granted'){row('bad','Notifications are not allowed for Psst.');return tip('Allow notifications',['Tap the icon beside the web address, then Permissions.','Turn on Notifications for this site.','Come back and run the test. This also fixes it after tapping Unsubscribe.'])}
+  row('ok','Notifications are allowed for Psst.');
+  const sub=await subscribe(fresh);
+  row('ok',fresh?'This device was signed up again.':'This device is signed up for boops.');
+  for(const p of st.people){
+    try{const {ready}=await api({do:'status',room:p.code,side:p.side});row(ready?'ok':'info',`${Psst.label(st,p)}: ${ready?`connected (${ready===1?'1 device':ready+' devices'})`:"hasn't turned on notifications, so your boops can't reach them yet"}`)}catch{}
+  }
+  let t;for(let i=0;i<3;i++)try{const p=st.people[0];t=await api({do:'test',room:p.code,side:p.side,endpoint:sub.endpoint});break}catch(e){if(e.status!==429||i===2)throw e;await new Promise(r=>setTimeout(r,2500))}
+  if(!t.known||t.status<200||t.status>=300){row('bad',`The delivery service refused the test (${t.status||'not found'}).`);return tip('Repair notifications',['Tap Repair notifications above.','If it still fails, take a screenshot of this page and ask for help.'])}
+  row('ok','The delivery service accepted a test boop.');
+  const t0=Date.now(),came=await new Promise(r=>{if(waiting.get(t.at)===true)return r(true);waiting.set(t.at,()=>r(true));setTimeout(()=>r(false),25000)});
+  if(!came){row('bad',"The test boop didn't reach this device within 25 seconds.");
+    return tip('Something is holding boops back',['Tap Repair notifications above.','Turn off Battery Saver and Data Saver, and any VPN or ad blocker.','In phone Settings, open Apps, then Chrome, then Battery, and choose Unrestricted.','Run the test again.'])}
+  row('ok',`The test boop reached this device in ${Math.max(1,Math.round((Date.now()-t0)/1000))} s.`);
+  $('ask').hidden=false;
+}
+$('go').onclick=()=>run(false);$('fix').onclick=()=>run(true);
+$('yes').onclick=()=>{$('ask').hidden=true;tip('This device is working',['If real boops still go missing, ask the sender to run this test on their phone.',"Also check above that they're listed as connected."])};
+$('spam').onclick=()=>{$('ask').hidden=true;tip("It's Chrome's spam filter",['Tap Show notification on that notification.','Choose Always show or Always allow, then Mark as safe if you see it.',"Don't tap Unsubscribe, because that stops all boops."])};
+$('no').onclick=()=>{$('ask').hidden=true;tip('Your phone is hiding it',SETTINGS)};
+}
+</script>
+</body></html>
