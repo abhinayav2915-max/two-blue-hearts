@@ -40,9 +40,10 @@ ol{padding-left:1.4em;margin:0}li{margin-bottom:9px}b{font-weight:700;color:#ffd
 <body><main>
 <a href="./">Back to Psst</a>
 <h1>Make a boop button</h1>
-<p>One tap on your Android home screen sends the boop. Make as many buttons as you like, each with its own picture and message.</p>
+<p>One tap on your Android home screen sends the boop. Make a button for each person, with its own picture and message.</p>
 <div class="none" id="none" hidden>Open the Psst link you were sent in this browser first, then come back here. That way your button knows who to boop. <a href="./">Go to Psst</a></div>
 <div id="maker">
+<h2>Who is it for?</h2><div class="row" id="who" role="group" aria-label="Person" style="margin-top:0"></div>
 <h2>Pick a picture</h2><div id="pics" role="group" aria-label="Button picture"></div>
 <h2>What should it say?</h2>
 <input id="msg" maxlength="140" aria-label="Message" placeholder="Write a message, or leave it empty">
@@ -60,26 +61,29 @@ ol{padding-left:1.4em;margin:0}li{margin-bottom:9px}b{font-weight:700;color:#ffd
 <li>Press and hold it, then tap <b>Place on Home Screen</b>. For a bigger one, add the app's <b>Customizable Widget</b> from your phone's widgets.</li>
 <li>To hide the reply, edit the button, open <b>Response Handling</b> and choose <b>Show a custom message</b>.</li>
 </ol>
-<p>The button text holds your private code, so don't share it. If you start over with a new link on Psst, make your buttons again.</p>
+<p>The button text holds your private code, so don't share it. If you remove someone on Psst and add them again, make their button again too.</p>
 </div>
 </main>
+<script src="people.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id), API='https://kryvujyopmcvwkrbzyxu.supabase.co/functions/v1/psst';
 const PICS=[['octopus','Octopus'],['night-circle','Night circle'],['candy-square','Cotton candy'],['happy-octopus','Happy octopus'],['blue-heart','Blue heart'],['heart-face','Heart face'],['whale','Whale'],['seahorse','Seahorse'],['jellyfish','Jellyfish']];
 const PICKS=['Thinking of you','Good morning','Good night','Miss you','Drink some water','Call me when free','Sending a hug','Reached safely'];
 const EMOJIS=['💙','🐙','😘','🥰','🫧','⭐','🌸','🎉','😂','🍕'];
-let me=null;try{me=JSON.parse(localStorage.psst)}catch{}
-if(!me?.code){$('none').hidden=false;$('maker').hidden=true}
+const st=Psst.load();let me=st.people.find(p=>p.code===st.cur)||st.people[0];
+if(!me){$('none').hidden=false;$('maker').hidden=true}
 else{
   let pic=3;const on=new Set(['💙']);
-  const list=[...new Set([...EMOJIS,...(me.extra||[])])];
+  const list=[...new Set([...EMOJIS,...(st.extra||[])])];
   const show=()=>{
     const [f,n]=PICS[pic],src=`buttons/${pic+1}-${f}.png`,m=$('msg').value.trim();
-    $('now').src=src;$('name').textContent=n;$('save').href=src;$('save').download=`boop-${f}.png`;
+    [...$('who').children].forEach((b,i)=>b.setAttribute('aria-pressed',st.people[i]===me));
+    $('now').src=src;$('name').textContent=me.name?'Boop '+me.name:n;$('save').href=src;$('save').download=`boop-${f}.png`;
     $('line').textContent='Sends: '+(m||(on.size===0||(on.size===1&&on.has('💙'))?'A little blue heart for you':'An emoji shower for you'))+' '+([...on].join('')||'💙');
     [...$('pics').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pic));
   };
+  st.people.forEach(p=>{const b=document.createElement('button');b.textContent=Psst.label(st,p);b.onclick=()=>{me=p;show()};$('who').append(b)});
   PICS.forEach(([f,n],i)=>{const b=document.createElement('button'),g=document.createElement('img');g.src=`buttons/${i+1}-${f}.png`;g.alt='';b.append(g,n);b.onclick=()=>{pic=i;show()};$('pics').append(b)});
   PICKS.forEach(p=>{const b=document.createElement('button');b.textContent=p;b.onclick=()=>{$('msg').value=p;show()};$('picks').append(b)});
   list.forEach(e=>{const b=document.createElement('button');b.textContent=e;b.setAttribute('aria-pressed',on.has(e));
@@ -90,7 +94,7 @@ else{
   $('copy').onclick=async()=>{
     const d={do:'boop',room:me.code,side:me.side,emoji:[...on]},m=clean($('msg').value);if(m)d.message=m;
     const text=`curl -X POST "${API}" -H "Content-Type: application/json" -d '${JSON.stringify(d)}'`;
-    try{await navigator.clipboard.writeText(text);$('say').textContent='Copied! Paste it into HTTP Shortcuts'}catch{$('say').textContent="Couldn't copy. Try again."}
+    try{await navigator.clipboard.writeText(text);$('say').textContent=(me.name?`Copied! This one boops ${me.name}. `:'Copied! ')+'Paste it into HTTP Shortcuts'}catch{$('say').textContent="Couldn't copy. Try again."}
   };
   show();
 }
