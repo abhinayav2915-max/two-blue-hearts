@@ -147,7 +147,7 @@ h2{font-size:clamp(23px,4vw,31px)}
 .steps h3{margin:0 0 4px;font-size:18px}.steps p{margin:0 0 12px}
 .go{background:var(--heart);color:#fff}.go:hover{background:#1a43cf}
 #url{display:block;width:100%;background:#dff1ff;border-radius:14px;margin-bottom:10px}
-.pname{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:18px}.pname label{font-weight:700}.pname input{background:#dff1ff;flex:0 1 260px}.pname input::placeholder{color:#5a6a99}.pname span{font-size:14px;color:#46568a}
+.pname{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px 28px;margin-top:20px}.pname label{display:block;font-weight:700;margin-bottom:6px}.pname input{background:#dff1ff;width:100%}.pname span{display:block;margin-top:5px}.pname input::placeholder{color:#5a6a99}.pname span{font-size:14px;color:#46568a}
 .mk{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:#eef0ff;border-radius:28px;padding:16px 20px;margin-top:26px}.mk img{width:72px}.mk p{flex:1 1 220px;margin:0}.mk a{color:#fff;text-decoration:none;display:inline-block}
 .back{background:#2a347f;color:#fff;padding:44px 16px 56px}
 .back .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px}
@@ -157,7 +157,8 @@ h2{font-size:clamp(23px,4vw,31px)}
 </style>
 <section class="white"><div class="in">
   <h2 id="connect">Connect with them, just once</h2>
-  <div class="pname"><label for="pname">Their name</label><input id="pname" maxlength="24" autocomplete="off" placeholder="Mum, Priya, bestie…"><span>Only you see this</span></div>
+  <div class="pname"><div><label for="myname">Your name</label><input id="myname" maxlength="24" autocomplete="off" placeholder="So they know it's you"><span>Shows on every boop you send</span></div>
+    <div><label for="pname">Their name</label><input id="pname" maxlength="24" autocomplete="off" placeholder="Mum, Priya, bestie…"><span>Only you see this</span></div></div>
   <ol class="steps">
     <li><h3>Send them this link</h3><p>Send it privately. It joins your two hearts together.</p><input id="url" readonly aria-label="Your private link"><button class="go" id="link">Copy the link</button></li>
     <li><h3>They turn on notifications</h3><p>They open the link and tap the button at the top. On an iPhone, they first add the page to their Home Screen.</p></li>
@@ -262,8 +263,9 @@ $('on').onclick=async()=>{
   $('on').disabled=false;card();
 };
 $('off').onclick=async()=>{try{await leave();wants(false);say('Notifications are off for this device')}catch{say("Couldn't turn them off. Try again.")}card()};
-if(can)navigator.serviceWorker.addEventListener('message',e=>{
+if(can)navigator.serviceWorker.addEventListener('message',async e=>{
   const {message,at,room,open}=e.data;
+  await learn();
   if(open)choose(open);
   if(message){
     const li=document.createElement('li'),t=document.createElement('small');
@@ -307,6 +309,9 @@ function addPerson(){
   $('connect').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   $('pname').focus({preventScroll:true});
 }
+$('myname').value=st.mine||'';
+$('myname').oninput=()=>{st.mine=$('myname').value.trim();save()};
+const learn=async()=>{if('caches' in window&&await Psst.learn(st))drawPeople()};
 $('pname').oninput=()=>{me.name=$('pname').value.trim();delete me.auto;save();drawPeople()};
 
 // Emoji shower
@@ -371,8 +376,8 @@ async function send(){
   if(busy)return;
   busy=true;$('boop').setAttribute('aria-disabled','true');say('Sending…');
   try{
-    const d=await api('boop',{message:$('msg').value.trim(),emoji:[...picked]});
-    if(d.sent){say(me.name?`Heart sent to ${me.name}!`:'Heart sent!');$('msg').value='';$('boop').classList.add('yay');shower(picked.size?[...picked]:['💙'],true);navigator.vibrate?.(40)}
+    const d=await api('boop',{message:$('msg').value.trim(),emoji:[...picked],from:st.mine||''});
+    if(d.sent){say((me.name?`Heart sent to ${me.name}!`:'Heart sent!')+(st.mine?'':' Add your name below so they know it\'s you.'));$('msg').value='';$('boop').classList.add('yay');shower(picked.size?[...picked]:['💙'],true);navigator.vibrate?.(40)}
     else if(!d.ready)say(me.side===1?`${me.name?me.name+" isn't":'Nobody is'} connected yet. Send them your link below first.`:`${They()} ${me.name?'needs':'need'} to turn on notifications first.`);
     else say("That didn't reach their phone. Try again in a minute.");
     check();
@@ -403,7 +408,7 @@ $('fresh').onclick=async()=>{
 addEventListener('hashchange',()=>location.reload());
 addEventListener('visibilitychange',()=>{if(!document.hidden){check();unseen()}});
 
-drawPeople();card();check();
+drawPeople();card();check();learn();
 // Opened by tapping a notification
 const asked=new URLSearchParams(location.search),from=asked.get('shower');
 if(asked.get('who')){choose(asked.get('who'));if(!from)history.replaceState(null,'',base)}

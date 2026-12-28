@@ -44,6 +44,7 @@ ol{padding-left:1.4em;margin:0}li{margin-bottom:9px}b{font-weight:700;color:#ffd
 <div class="none" id="none" hidden>Open the Psst link you were sent in this browser first, then come back here. That way your button knows who to boop. <a href="./">Go to Psst</a></div>
 <div id="maker">
 <h2>Who is it for?</h2><div class="row" id="who" role="group" aria-label="Person" style="margin-top:0"></div>
+<h2>Your name</h2><input id="mine" maxlength="24" autocomplete="off" aria-label="Your name" placeholder="So they know it's you" style="width:min(100%,360px);background:#fff">
 <h2>Pick a picture</h2><div id="pics" role="group" aria-label="Button picture"></div>
 <h2>What should it say?</h2>
 <input id="msg" maxlength="140" aria-label="Message" placeholder="Write a message, or leave it empty">
@@ -61,7 +62,7 @@ ol{padding-left:1.4em;margin:0}li{margin-bottom:9px}b{font-weight:700;color:#ffd
 <li>Press and hold it, then tap <b>Place on Home Screen</b>. For a bigger one, add the app's <b>Customizable Widget</b> from your phone's widgets.</li>
 <li>To hide the reply, edit the button, open <b>Response Handling</b> and choose <b>Show a custom message</b>.</li>
 </ol>
-<p>The button text holds your private code, so don't share it. If you remove someone on Psst and add them again, make their button again too.</p>
+<p>If you made buttons before adding your name, make them again so it shows. The button text holds your private code, so don't share it. If you remove someone on Psst and add them again, make their button again too.</p>
 </div>
 </main>
 <script src="people.js"></script>
@@ -89,10 +90,11 @@ else{
   list.forEach(e=>{const b=document.createElement('button');b.textContent=e;b.setAttribute('aria-pressed',on.has(e));
     b.onclick=()=>{if(on.has(e))on.delete(e);else if(on.size<4)on.add(e);else{$('say').textContent='You can mix up to 4 emojis';return}b.setAttribute('aria-pressed',on.has(e));show()};$('emos').append(b)});
   $('msg').oninput=show;
+  $('mine').value=st.mine||'';$('mine').oninput=()=>{st.mine=$('mine').value.trim();Psst.save(st)};
   // Curly quotes keep the pasted command in one piece
   const clean=t=>t.trim().replace(/'/g,'’').replace(/"/g,'”').replace(/\\/g,'/').replace(/[{}]/g,'');
   $('copy').onclick=async()=>{
-    const d={do:'boop',room:me.code,side:me.side,emoji:[...on]},m=clean($('msg').value);if(m)d.message=m;
+    const d={do:'boop',room:me.code,side:me.side,emoji:[...on],...(st.mine?{from:clean(st.mine)}:{})},m=clean($('msg').value);if(m)d.message=m;
     const text=`curl -X POST "${API}" -H "Content-Type: application/json" -d '${JSON.stringify(d)}'`;
     try{await navigator.clipboard.writeText(text);$('say').textContent=(me.name?`Copied! This one boops ${me.name}. `:'Copied! ')+'Paste it into HTTP Shortcuts'}catch{$('say').textContent="Couldn't copy. Try again."}
   };
