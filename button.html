@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Psst button maker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Make a boop button for your Android home screen">
+<meta name="theme-color" content="#161d4d">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#12265e;--heart:#2456f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#161d4d,#2a347f 30%,#454aa5 75%,#6f66c9) #2a347f;color:#fff;font:500 16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:28px 16px 64px}
+h1,h2{font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(29px,6vw,44px);margin-top:18px}h2{font-size:clamp(21px,4vw,27px);margin:38px 0 14px}
+a{color:#fff;font-weight:700}
+button,input,.btn{font:700 16px/1.25 "M PLUS Rounded 1c",system-ui,sans-serif;min-height:46px;border:0;border-radius:23px;padding:11px 18px;color:var(--ink)}
+button,.btn{cursor:pointer;background:#eaf7ff;text-decoration:none;display:inline-block}button:hover,.btn:hover{background:#fff}
+:focus-visible{outline:4px solid #ffb0cd;outline-offset:3px}
+[hidden]{display:none!important}
+#pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}
+#pics button{background:#ffffff24;color:#fff;border-radius:24px;padding:10px 6px;font-size:14px}
+#pics button:hover{background:#ffffff3d}
+#pics img{display:block;width:100%;max-width:92px;margin:0 auto 8px}
+[aria-pressed=true]{box-shadow:0 0 0 4px #ffb0cd}
+#pics [aria-pressed=true]{background:#ffffff47}
+#msg{width:100%;background:#fff}#msg::placeholder{color:#5a6a99}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+#emos button{width:48px;height:48px;padding:0;font-size:25px;background:#ffffff80}#emos [aria-pressed=true]{background:#fff}
+.make{background:#fff;color:var(--ink);border-radius:30px;padding:20px;margin-top:34px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.make h2{margin:0 0 4px}.make p{margin:0}.make>img{width:104px;border-radius:26px;background:linear-gradient(150deg,#a9b4f0,#e0b6df);padding:8px}.make>div{flex:1 1 300px}
+.make button,.make .btn{background:var(--heart);color:#fff}.make button:hover,.make .btn:hover{background:#1a43cf}
+#say{min-height:1.5em;margin-top:10px!important;font-weight:700}
+ol{padding-left:1.4em;margin:0}li{margin-bottom:9px}b{font-weight:700;color:#ffd3e4}
+.none{background:#fff;color:var(--ink);border-radius:28px;padding:20px;margin-top:24px}.none a{color:#1a43cf}
+</style>
+</head>
+<body><main>
+<a href="./">Back to Psst</a>
+<h1>Make a boop button</h1>
+<p>One tap on your Android home screen sends the boop. Make as many buttons as you like, each with its own picture and message.</p>
+<div class="none" id="none" hidden>Open the Psst link you were sent in this browser first, then come back here. That way your button knows who to boop. <a href="./">Go to Psst</a></div>
+<div id="maker">
+<h2>Pick a picture</h2><div id="pics" role="group" aria-label="Button picture"></div>
+<h2>What should it say?</h2>
+<input id="msg" maxlength="140" aria-label="Message" placeholder="Write a message, or leave it empty">
+<div class="row" id="picks"></div>
+<h2>Emoji shower</h2><p style="margin:-8px 0 12px">Pick up to 4.</p>
+<div class="row" id="emos" role="group" aria-label="Emojis"></div>
+<div class="make"><img id="now" alt=""><div><h2 id="name"></h2><p id="line"></p>
+<div class="row"><a class="btn" id="save" download>Save the picture</a><button id="copy">Copy the button text</button></div><p id="say" role="status"></p></div></div>
+<h2>Put it on your home screen</h2>
+<ol>
+<li>Install the free app <a href="https://play.google.com/store/apps/details?id=ch.rmy.android.http_shortcuts" target="_blank" rel="noopener">HTTP Shortcuts</a>.</li>
+<li>Tap <b>+</b>, then <b>Import from cURL command</b>. Paste the button text and tap <b>Import</b>.</li>
+<li>Give it a name, tap the icon to use the picture you saved, then <b>Save</b>.</li>
+<li>Tap it once to test. If the reply has "sent":1, it worked.</li>
+<li>Press and hold it, then tap <b>Place on Home Screen</b>. For a bigger one, add the app's <b>Customizable Widget</b> from your phone's widgets.</li>
+<li>To hide the reply, edit the button, open <b>Response Handling</b> and choose <b>Show a custom message</b>.</li>
+</ol>
+<p>The button text holds your private code, so don't share it. If you start over with a new link on Psst, make your buttons again.</p>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id), API='https://kryvujyopmcvwkrbzyxu.supabase.co/functions/v1/psst';
+const PICS=[['octopus','Octopus'],['night-circle','Night circle'],['candy-square','Cotton candy'],['happy-octopus','Happy octopus'],['blue-heart','Blue heart'],['heart-face','Heart face'],['whale','Whale'],['seahorse','Seahorse'],['jellyfish','Jellyfish']];
+const PICKS=['Thinking of you','Good morning','Good night','Miss you','Drink some water','Call me when free','Sending a hug','Reached safely'];
+const EMOJIS=['💙','🐙','😘','🥰','🫧','⭐','🌸','🎉','😂','🍕'];
+let me=null;try{me=JSON.parse(localStorage.psst)}catch{}
+if(!me?.code){$('none').hidden=false;$('maker').hidden=true}
+else{
+  let pic=3;const on=new Set(['💙']);
+  const list=[...new Set([...EMOJIS,...(me.extra||[])])];
+  const show=()=>{
+    const [f,n]=PICS[pic],src=`buttons/${pic+1}-${f}.png`,m=$('msg').value.trim();
+    $('now').src=src;$('name').textContent=n;$('save').href=src;$('save').download=`boop-${f}.png`;
+    $('line').textContent='Sends: '+(m||(on.size===0||(on.size===1&&on.has('💙'))?'A little blue heart for you':'An emoji shower for you'))+' '+([...on].join('')||'💙');
+    [...$('pics').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pic));
+  };
+  PICS.forEach(([f,n],i)=>{const b=document.createElement('button'),g=document.createElement('img');g.src=`buttons/${i+1}-${f}.png`;g.alt='';b.append(g,n);b.onclick=()=>{pic=i;show()};$('pics').append(b)});
+  PICKS.forEach(p=>{const b=document.createElement('button');b.textContent=p;b.onclick=()=>{$('msg').value=p;show()};$('picks').append(b)});
+  list.forEach(e=>{const b=document.createElement('button');b.textContent=e;b.setAttribute('aria-pressed',on.has(e));
+    b.onclick=()=>{if(on.has(e))on.delete(e);else if(on.size<4)on.add(e);else{$('say').textContent='You can mix up to 4 emojis';return}b.setAttribute('aria-pressed',on.has(e));show()};$('emos').append(b)});
+  $('msg').oninput=show;
+  // Curly quotes keep the pasted command in one piece
+  const clean=t=>t.trim().replace(/'/g,'’').replace(/"/g,'”').replace(/\\/g,'/').replace(/[{}]/g,'');
+  $('copy').onclick=async()=>{
+    const d={do:'boop',room:me.code,side:me.side,emoji:[...on]},m=clean($('msg').value);if(m)d.message=m;
+    const text=`curl -X POST "${API}" -H "Content-Type: application/json" -d '${JSON.stringify(d)}'`;
+    try{await navigator.clipboard.writeText(text);$('say').textContent='Copied! Paste it into HTTP Shortcuts'}catch{$('say').textContent="Couldn't copy. Try again."}
+  };
+  show();
+}
+}
+</script>
+</body></html>
