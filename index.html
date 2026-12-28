@@ -62,6 +62,7 @@ button,.btn{cursor:pointer}
 #people button{background:#ffffff2b;color:#fff;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #people button:hover{background:#ffffff47}#people [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 4px #ffb0cd}
 #people .add{background:none;border:2px dashed #ffffffa6}
+#first{background:#ffb0cd;color:var(--ink);font-size:18px;padding:13px 26px;min-height:52px;border-radius:26px;margin-top:16px}#first:hover{background:#ffc6da}
 .turn{color:var(--ink);max-width:560px;margin:16px auto 0;background:#fff;border-radius:28px;padding:18px 20px}
 .turn p{margin:0 0 12px}.turn button{background:var(--heart);color:#fff}.turn button:hover{background:#1a43cf}
 .turn ol{text-align:left;margin:0;padding-left:1.4em}
@@ -100,6 +101,7 @@ button,.btn{cursor:pointer}
   <h1>Psst</h1>
   <p id="sub">Press the heart to send a notification to their phone.</p>
   <div id="people" role="group" aria-label="Who to boop"></div>
+  <button id="first" hidden>Connect with someone</button>
   <div class="turn" id="turn" hidden><p id="why"></p><button id="on">Turn on notifications</button>
     <ol id="ios" hidden><li>Tap the Share button in Safari</li><li>Choose Add to Home Screen</li><li>Open Psst from your Home Screen and tap Turn on notifications</li></ol></div>
   <div class="tank"><div class="deco glow"></div><svg class="deco " style="left:3%;top:13%;width:clamp(50px,12%,108px)" viewBox="0 0 110 74"><path d="M78 37L104 14Q110 37 104 60Z" fill="#ffc45e"/><path d="M36 14Q52 -4 66 14Z" fill="#ffc45e"/><ellipse cx="46" cy="38" rx="42" ry="30" fill="#ffe08a"/><path d="M62 16Q74 38 62 60" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/><ellipse cx="34" cy="20" rx="12" ry="5" fill="#fff" opacity=".6" transform="rotate(-18 34 20)"/><g fill="#2a2350"><circle cx="22" cy="38" r="2.6"/><circle cx="42" cy="38" r="2.6"/></g><path d="M28 40q2 4 4 0q2 4 4 0" fill="none" stroke="#2a2350" stroke-width="1.800" stroke-linecap="round"/><g fill="#ff7fae" opacity=".6"><ellipse cx="17" cy="43" rx="4" ry="2.500"/><ellipse cx="47" cy="43" rx="4" ry="2.500"/></g></svg><svg class="deco wide" style="left:9%;top:62%;width:78px;animation-delay:-3s" viewBox="0 0 110 74"><path d="M78 37L104 14Q110 37 104 60Z" fill="#a3b2ff"/><path d="M36 14Q52 -4 66 14Z" fill="#a3b2ff"/><ellipse cx="46" cy="38" rx="42" ry="30" fill="#c9d4ff"/><path d="M62 16Q74 38 62 60" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/><ellipse cx="34" cy="20" rx="12" ry="5" fill="#fff" opacity=".6" transform="rotate(-18 34 20)"/><g fill="#2a2350"><circle cx="22" cy="38" r="2.6"/><circle cx="42" cy="38" r="2.6"/></g><path d="M28 40q2 4 4 0q2 4 4 0" fill="none" stroke="#2a2350" stroke-width="1.800" stroke-linecap="round"/><g fill="#ff7fae" opacity=".6"><ellipse cx="17" cy="43" rx="4" ry="2.500"/><ellipse cx="47" cy="43" rx="4" ry="2.500"/></g></svg><svg class="deco wide" style="right:2%;top:15%;width:104px;animation-delay:-2s" viewBox="0 0 100 130"><g fill="none" stroke="#d9b8ff" stroke-width="8" stroke-linecap="round"><path d="M26 62q-8 16 0 30t0 24"/><path d="M42 62q8 16 0 30t0 32"/><path d="M58 62q-8 16 0 30t0 32"/><path d="M74 62q8 16 0 30t0 24"/></g><path d="M6 60C4 20 26 4 50 4s46 16 44 56q-7 10-14.500 0q-7 10-14.500 0q-7 10-15 0q-7 10-15 0q-7 10-14.500 0q-7 10-14.500 0Z" fill="#e8d2ff"/><ellipse cx="32" cy="20" rx="13" ry="6" fill="#fff" opacity=".8" transform="rotate(-32 32 20)"/><g fill="#2a2350"><circle cx="37" cy="40" r="3.4"/><circle cx="63" cy="40" r="3.4"/></g><path d="M46 42q2 4 4 0q2 4 4 0" fill="none" stroke="#2a2350" stroke-width="1.800" stroke-linecap="round"/><g fill="#ff7fae" opacity=".6"><ellipse cx="32" cy="45" rx="4" ry="2.500"/><ellipse cx="68" cy="45" rx="4" ry="2.500"/></g></svg><svg class="deco wide" style="right:10%;top:66%;width:66px;animation-delay:-4s" viewBox="0 0 110 74"><path d="M78 37L104 14Q110 37 104 60Z" fill="#ff9fc3"/><path d="M36 14Q52 -4 66 14Z" fill="#ff9fc3"/><ellipse cx="46" cy="38" rx="42" ry="30" fill="#ffc4dc"/><path d="M62 16Q74 38 62 60" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/><ellipse cx="34" cy="20" rx="12" ry="5" fill="#fff" opacity=".6" transform="rotate(-18 34 20)"/><g fill="#2a2350"><circle cx="22" cy="38" r="2.6"/><circle cx="42" cy="38" r="2.6"/></g><path d="M28 40q2 4 4 0q2 4 4 0" fill="none" stroke="#2a2350" stroke-width="1.800" stroke-linecap="round"/><g fill="#ff7fae" opacity=".6"><ellipse cx="17" cy="43" rx="4" ry="2.500"/><ellipse cx="47" cy="43" rx="4" ry="2.500"/></g></svg><svg class="deco " style="left:19%;top:4%;width:34px;animation-delay:-1s" viewBox="0 0 40 38"><path d="M20 35C-2 21 1 4 12 4c4 0 8 4 8 8 0-4 4-8 8-8 11 0 14 17-8 31z" fill="#ffffff8c" stroke="#fff" stroke-width="2.500"/><ellipse cx="11" cy="12" rx="4" ry="2.500" fill="#fff" transform="rotate(-40 11 12)"/></svg><svg class="deco " style="right:3%;top:6%;width:30px;animation-delay:-3s" viewBox="0 0 40 38"><path d="M20 35C-2 21 1 4 12 4c4 0 8 4 8 8 0-4 4-8 8-8 11 0 14 17-8 31z" fill="#ffffff8c" stroke="#fff" stroke-width="2.500"/><ellipse cx="11" cy="12" rx="4" ry="2.500" fill="#fff" transform="rotate(-40 11 12)"/></svg><svg class="deco wide" style="left:2%;top:45%;width:40px;animation-delay:-2s" viewBox="0 0 40 38"><path d="M20 35C-2 21 1 4 12 4c4 0 8 4 8 8 0-4 4-8 8-8 11 0 14 17-8 31z" fill="#ffffff8c" stroke="#fff" stroke-width="2.500"/><ellipse cx="11" cy="12" rx="4" ry="2.500" fill="#fff" transform="rotate(-40 11 12)"/></svg><svg class="deco wide" style="right:20%;top:53%;width:30px;animation-delay:-5s" viewBox="0 0 40 38"><path d="M20 35C-2 21 1 4 12 4c4 0 8 4 8 8 0-4 4-8 8-8 11 0 14 17-8 31z" fill="#ffffff8c" stroke="#fff" stroke-width="2.500"/><ellipse cx="11" cy="12" rx="4" ry="2.500" fill="#fff" transform="rotate(-40 11 12)"/></svg><svg class="deco wide" style="left:23%;top:34%;width:22px;animation-delay:-4s" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffffff66" stroke="#fff" stroke-width="2.500"/><path d="M9 18Q11 10 18 8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg><svg class="deco " style="left:1%;top:36%;width:20px;animation-delay:-2s" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffffff66" stroke="#fff" stroke-width="2.500"/><path d="M9 18Q11 10 18 8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg><svg class="deco " style="right:1%;top:40%;width:26px;animation-delay:-1s" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffffff66" stroke="#fff" stroke-width="2.500"/><path d="M9 18Q11 10 18 8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg><svg class="deco wide" style="left:14%;top:46%;width:30px;animation-delay:-5s" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffffff66" stroke="#fff" stroke-width="2.500"/><path d="M9 18Q11 10 18 8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg><svg class="deco wide" style="left:27%;top:14%;width:22px" viewBox="0 0 24 24"><path fill="#fff" d="M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1Z"/></svg><svg class="deco wide" style="right:23%;top:28%;width:26px;animation-delay:-2s" viewBox="0 0 24 24"><path fill="#fff" d="M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1Z"/></svg><svg class="deco " style="left:1%;top:62%;width:18px" viewBox="0 0 24 24"><path fill="#fff" d="M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1Z"/></svg><svg class="deco " style="right:2%;top:60%;width:20px;animation-delay:-3s" viewBox="0 0 24 24"><path fill="#fff" d="M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1Z"/></svg>
@@ -148,6 +150,7 @@ h2{font-size:clamp(23px,4vw,31px)}
 .go{background:var(--heart);color:#fff}.go:hover{background:#1a43cf}
 #url{display:block;width:100%;background:#dff1ff;border-radius:14px;margin-bottom:10px}
 .pname{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px 28px;margin-top:20px}.pname label{display:block;font-weight:700;margin-bottom:6px}.pname input{background:#dff1ff;width:100%}.pname span{display:block;margin-top:5px}.pname input::placeholder{color:#5a6a99}.pname span{font-size:14px;color:#46568a}
+.old{margin-top:22px}.old summary{cursor:pointer;font-weight:700;padding:8px 0}.old #url{max-width:460px}
 .mk{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:#eef0ff;border-radius:28px;padding:16px 20px;margin-top:26px}.mk img{width:72px}.mk p{flex:1 1 220px;margin:0}.mk a{color:#fff;text-decoration:none;display:inline-block}
 .back{background:#2a347f;color:#fff;padding:44px 16px 56px}
 .back .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px}
@@ -160,10 +163,11 @@ h2{font-size:clamp(23px,4vw,31px)}
   <div class="pname"><div><label for="myname">Your name</label><input id="myname" maxlength="24" autocomplete="off" placeholder="So they know it's you"><span>Shows on every boop you send</span></div>
     <div><label for="pname">Their name</label><input id="pname" maxlength="24" autocomplete="off" placeholder="Mum, Priya, bestie…"><span>Only you see this</span></div></div>
   <ol class="steps">
-    <li><h3>Send them this link</h3><p>Send it privately. It joins your two hearts together.</p><input id="url" readonly aria-label="Your private link"><button class="go" id="link">Copy the link</button></li>
-    <li><h3>They turn on notifications</h3><p>They open the link and tap the button at the top. On an iPhone, they first add the page to their Home Screen.</p></li>
-    <li><h3>You press the heart</h3><p>It pops up on their phone, even when the page is closed. They can boop you back the same way.</p></li>
+    <li><h3>One of you shows a code</h3><p>Tap Add a person, then Show my code. It lasts 10 minutes.</p></li>
+    <li><h3>The other types it in</h3><p>They open Psst, tap the connect button, then I have a code.</p></li>
+    <li><h3>Both turn on notifications</h3><p>Psst asks as soon as you're connected. On an iPhone, add the page to your Home Screen first.</p></li>
   </ol>
+  <details class="old"><summary>Connect with a link instead</summary><p>Send it privately. Opening it joins your two hearts together.</p><input id="url" readonly aria-label="Your private link"><button class="go" id="link">Copy the link</button></details>
   <p id="ready" role="status"></p>
   <div class="mk"><img src="buttons/4-happy-octopus.png" alt=""><p><b>Boop from your home screen</b><br>Make an Android button for each person, with its own picture and message.</p><a class="btn go" href="button.html">Make a button</a></div>
 </div></section>
@@ -181,6 +185,31 @@ h2{font-size:clamp(23px,4vw,31px)}
   </div>
 </div></section>
 </main>
+
+<style>
+dialog{border:0;border-radius:32px;padding:26px 22px;width:min(430px,calc(100vw - 28px));color:var(--ink);background:#fff;text-align:center;max-height:calc(100dvh - 28px);overflow:auto}
+dialog::backdrop{background:#0d1238c7}
+dialog h2{margin:0 0 8px;font-size:26px}dialog p{margin:0 0 14px}
+dialog>img{width:92px;margin:-4px auto 6px;display:block}
+dialog input{background:#dff1ff;width:100%;text-align:center;margin-bottom:14px}dialog input::placeholder{color:#5a6a99}
+dialog label{display:block;font-weight:700;margin-bottom:6px}
+dialog .big{display:block;width:100%;margin-bottom:10px;min-height:50px;border-radius:25px}
+dialog .soft{background:#e6ecff}dialog .soft:hover{background:#d7e0ff}
+#code{font:400 clamp(42px,13vw,58px)/1.1 "Mochiy Pop One",sans-serif;color:var(--heart);background:#eef0ff;border-radius:24px;padding:18px 6px;margin-bottom:12px;letter-spacing:.04em;user-select:all}
+#typed{font:400 38px/1.2 "Mochiy Pop One",sans-serif;height:78px;border-radius:24px;letter-spacing:.1em}
+#dsay{min-height:1.5em;font-weight:700;margin:4px 0 8px}
+.site{font-weight:700;overflow-wrap:anywhere}
+</style>
+<dialog id="pair" aria-labelledby="dt">
+  <img src="buttons/6-heart-face.png" alt="">
+  <h2 id="dt">Connect with someone</h2>
+  <div data-v="start"><label for="dname">Your name</label><input id="dname" maxlength="24" autocomplete="off" placeholder="So they know it's you"><button class="big go" id="showcode">Show my code</button><button class="big soft" id="havecode">I have a code</button></div>
+  <div data-v="show"><p>Ask them to open Psst, tap the connect button and type this:</p><div id="code"></div><p id="left"></p><button class="big go" id="share">Copy an invite message</button></div>
+  <div data-v="type"><p>Type the 6 numbers from their screen.</p><input id="typed" inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-label="Their code" placeholder="000 000"><button class="big go" id="use">Connect</button></div>
+  <div data-v="done"><p id="donetext"></p><button class="big go" id="don">Turn on notifications</button></div>
+  <p id="dsay" role="status"></p>
+  <button class="soft" id="dclose">Close</button>
+</dialog>
 
 <script src="people.js"></script>
 <script>
@@ -225,7 +254,7 @@ const bytes=k=>Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.
 let reg,on=false;
 const worker=async()=>{reg??=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});return navigator.serviceWorker.ready};
 function card(){
-  $('turn').hidden=on; $('off').hidden=!on; if(on)return;
+  $('turn').hidden=on||!!(me.auto&&st.people.length===1&&can); $('off').hidden=!on; if(on)return;
   $('ios').hidden=true; $('on').hidden=false;
   if(can){
     if(Notification.permission==='denied'){$('why').textContent="Notifications are blocked for this page. Allow them in your browser's site settings, then reload.";$('on').hidden=true}
@@ -289,11 +318,12 @@ async function check(){
 // People
 function drawPeople(){
   $('people').replaceChildren(...st.people.map(p=>{
-    const b=document.createElement('button');b.textContent=Psst.label(st,p);b.setAttribute('aria-pressed',p===me);b.onclick=()=>choose(p.code);return b;
+    const b=document.createElement('button');b.textContent=p.waiting?'Waiting…':Psst.label(st,p);b.setAttribute('aria-pressed',p===me);b.onclick=()=>choose(p.code);return b;
   }));
   const add=document.createElement('button');add.className='add';add.textContent='+ Add a person';add.onclick=addPerson;$('people').append(add);
-  $('sub').textContent=`Press the heart to boop ${me.name||(st.people.length>1?Psst.label(st,me):'them')}.`;
-  $('connect').textContent=`Connect with ${them()}, just once`;
+  const blank=st.people.length===1&&!!me.auto;$('people').hidden=blank;$('first').hidden=!blank;
+  $('sub').textContent=blank?'Send a heart to someone you love.':`Press the heart to boop ${me.name||(st.people.length>1?Psst.label(st,me):'them')}.`;
+  $('connect').textContent=me.name?`You and ${me.name}`:'Connect in a minute';
   if(document.activeElement!==$('pname'))$('pname').value=me.name;
   $('url').value=base+'#'+me.code;
   $('fresh').textContent=me.name?`Remove ${me.name}`:'Remove this person';
@@ -302,13 +332,83 @@ function choose(code){
   const p=st.people.find(p=>p.code===code);if(!p)return;
   me=p;st.cur=code;save();$('pname').value=me.name;say('');$('ready').textContent='';drawPeople();card();check();
 }
-function addPerson(){
-  if(st.people.length>=20){say('You can add up to 20 people');return}
-  const p=Psst.make();delete p.auto;st.people.push(p);choose(p.code);
-  if(on)join().catch(console.error);
-  $('connect').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-  $('pname').focus({preventScroll:true});
+// Connecting with a 6-digit code
+const pair=$('pair');let ticking=0,polling=0;
+const dsay=t=>$('dsay').textContent=t;
+function view(v,title){
+  pair.querySelectorAll('[data-v]').forEach(d=>d.hidden=d.dataset.v!==v);$('dt').textContent=title;dsay('');
+  $('dclose').textContent=v==='done'?'Done':'Close';
+  if(!pair.open)pair.showModal();
 }
+function openPair(){$('dname').value=st.mine||'';view('start','Connect with someone')}
+const stop=()=>{clearInterval(ticking);clearInterval(polling);ticking=polling=0};
+const keepName=()=>{st.mine=$('dname').value.trim();$('myname').value=st.mine;save()};
+$('dname').oninput=keepName;
+const needName=()=>{if(st.mine)return false;dsay('Type your name first');$('dname').focus();return true};
+const spaced=c=>c.slice(0,3)+' '+c.slice(3);
+let shown='';
+$('showcode').onclick=async()=>{
+  if(needName())return;
+  if(st.people.length>=20&&!st.people.some(p=>p.auto||p.waiting)){dsay('You can add up to 20 people');return}
+  $('showcode').disabled=true;dsay('Making a code…');
+  let p=st.people.find(p=>p.waiting)||st.people.find(p=>p.auto),fresh=!p;p??=Psst.make();
+  try{
+    const d=await api('invite',{from:st.mine},p);
+    if(fresh)st.people.push(p);
+    delete p.auto;p.waiting=Date.now()+d.seconds*1000;p.pin=d.code;save();drawPeople();
+    shown=d.code;$('code').textContent=spaced(d.code);view('show','Your code');stop();
+    const tick=()=>{const s=Math.max(0,Math.round((p.waiting-Date.now())/1000));$('left').textContent=s?`Waiting for them… ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} left`:'This code has run out.';if(!s){stop();expire(p);view('start','Connect with someone');dsay('That code ran out. Make a new one.')}};
+    tick();ticking=setInterval(tick,1000);polling=setInterval(()=>answered(p),2500);
+  }catch(e){dsay("Couldn't make a code. Check your internet and try again.")}
+  $('showcode').disabled=false;
+};
+async function answered(p){
+  try{const d=await api('answered',{},p);if(!d.used||!p.waiting)return false;stop();api('answered',{done:true},p).catch(()=>{});connected(p,d.name);return true}catch{return false}
+}
+function expire(p){
+  st.people=st.people.filter(q=>q!==p);
+  if(!st.people.length)st.people.push(Psst.make());
+  if(me===p||!st.people.includes(me)){me=st.people[0];st.cur=me.code}
+  save();drawPeople();card();
+}
+function connected(p,name){
+  delete p.waiting;delete p.pin;delete p.auto;if(name&&!p.name)p.name=name;
+  choose(p.code);if(on)join().catch(console.error);
+  const live=on||(can&&Notification.permission==='granted'&&!st.off);
+  view('done','Connected!');$('donetext').textContent=live?`You and ${p.name||'they'} can boop each other now.`:`You're connected with ${p.name||'them'}. Turn on notifications so their boops reach you.`;
+  if(!live&&!can)$('donetext').textContent=`You're connected with ${p.name||'them'}. `+$('why').textContent;
+  $('don').hidden=live||!can;shower(['💙','🎉'],true);
+}
+$('havecode').onclick=()=>{if(needName())return;$('typed').value='';view('type','Type their code');$('typed').focus()};
+$('typed').oninput=()=>{const c=$('typed').value.replace(/\D/g,'').slice(0,6);$('typed').value=c.length>3?spaced(c):c;if(c.length===6)$('use').click()};
+$('typed').onkeydown=e=>{if(e.key==='Enter')$('use').click()};
+$('use').onclick=async()=>{
+  const c=$('typed').value.replace(/\D/g,'');
+  if(c.length!==6){dsay('The code has 6 numbers');return}
+  if($('use').disabled)return;
+  if(st.people.some(p=>p.pin===c)){dsay("That's your own code. Type it on the other person's phone.");return}
+  $('use').disabled=true;dsay('Connecting…');
+  try{
+    const d=await api('redeem',{code:c,from:st.mine});
+    if(st.people.some(p=>p.code===d.room))dsay("That's your own code. Type it on the other person's phone.");
+    else{
+      const p={code:d.room,side:2,name:''};
+      dropped.push(...st.people.filter(q=>q.auto));st.people=st.people.filter(q=>!q.auto);st.people.push(p);connected(p,d.name);
+    }
+  }catch(e){dsay(e.status===404?"That code isn't right, or it has run out.":e.status===429?'Too many tries. Wait 10 minutes and try again.':"Couldn't connect. Check your internet and try again.")}
+  $('use').disabled=false;
+};
+$('share').onclick=async()=>{
+  const t=`Let's connect on Psst! Open ${base} and type this code: ${spaced(shown)}`;
+  try{await navigator.clipboard.writeText(t);dsay('Copied! Send it to them')}catch{dsay('Send them the 6 numbers above')}
+};
+$('don').onclick=async()=>{await $('on').onclick();if(on){$('don').hidden=true;$('donetext').textContent=`All set! You and ${me.name||'they'} can boop each other now.`}else dsay("Notifications are still off. You can turn them on from the main page.")};
+$('dclose').onclick=()=>pair.close();
+pair.onclose=()=>{clearInterval(ticking);ticking=0}; // keep listening for the answer until the code runs out
+$('first').onclick=openPair;
+// Codes that were still waiting when the page was last closed
+for(const p of [...st.people])if(p.waiting)answered(p).then(ok=>{if(ok)return;if(Date.now()>p.waiting)expire(p);else polling=setInterval(()=>{if(Date.now()>p.waiting){stop();expire(p)}else answered(p)},4000)});
+function addPerson(){openPair()}
 $('myname').value=st.mine||'';
 $('myname').oninput=()=>{st.mine=$('myname').value.trim();save()};
 const learn=async()=>{if('caches' in window&&await Psst.learn(st))drawPeople()};
@@ -378,7 +478,7 @@ async function send(){
   try{
     const d=await api('boop',{message:$('msg').value.trim(),emoji:[...picked],from:st.mine||''});
     if(d.sent){say((me.name?`Heart sent to ${me.name}!`:'Heart sent!')+(st.mine?'':' Add your name below so they know it\'s you.'));$('msg').value='';$('boop').classList.add('yay');shower(picked.size?[...picked]:['💙'],true);navigator.vibrate?.(40)}
-    else if(!d.ready)say(me.side===1?`${me.name?me.name+" isn't":'Nobody is'} connected yet. Send them your link below first.`:`${They()} ${me.name?'needs':'need'} to turn on notifications first.`);
+    else if(!d.ready)say(me.side===1?`${me.name?me.name+" isn't":'Nobody is'} connected yet. Connect with a code first.`:`${They()} ${me.name?'needs':'need'} to turn on notifications first.`);
     else say("That didn't reach their phone. Try again in a minute.");
     check();
   }catch(e){say(e.status===429?'Too many hearts at once. Wait a little and try again.':"That didn't send. Check your internet and try again.")}
