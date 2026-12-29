@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232456f5' d='M12 21C1 14 2 4 8 4c2 0 4 2 4 4 0-2 2-4 4-4 6 0 7 10-4 17z'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').href='manifest-ios.json' // keeps the person's code when added to an iPhone Home Screen</script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Psst">
@@ -40,7 +41,7 @@ button,.btn{cursor:pointer}
 .sea{position:relative;overflow:hidden;text-align:center;padding:62px 16px 230px;background:linear-gradient(#161d4d,#2a347f 35%,#454aa5 70%,#6f66c9);color:#fff}
 .sea h1{font-size:clamp(32px,7vw,50px)}
 .sea>p{margin:8px auto 0;max-width:32em}
-#boop{display:block;width:min(420px,92vw);margin:6px auto 0;padding:0;background:none;border-radius:60px;color:#fff;-webkit-tap-highlight-color:transparent}
+#boop{position:relative;display:block;width:min(420px,92vw);margin:6px auto 0;padding:0;background:none;border-radius:60px;color:#fff;-webkit-tap-highlight-color:transparent}
 #boop svg{display:block;width:100%;overflow:visible;animation:bob 3.6s ease-in-out infinite}
 #boop .heart{transform-origin:200px 265px;transition:transform .15s}
 #boop:hover .heart{transform:scale(1.05)}
@@ -62,6 +63,14 @@ button,.btn{cursor:pointer}
 #people button{background:#ffffff2b;color:#fff;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #people button:hover{background:#ffffff47}#people [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 4px #ffb0cd}
 #people .add{background:none;border:2px dashed #ffffffa6}
+#streak{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 12px;background:#ffffff24;border-radius:24px;padding:9px 20px;margin-top:14px}
+#streak b{font:400 18px/1.3 "Mochiy Pop One",sans-serif}#streak span{font-size:15px}
+#tick{max-width:380px;margin:4px auto 14px}#tick ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;position:relative}
+#tick li{font-size:14px;opacity:.62}#tick li.on{opacity:1;font-weight:700}
+#tick svg{display:block;width:30px;margin:0 auto 2px;fill:#ffffff2e;stroke:#fff;stroke-width:1.7;position:relative}#tick .on svg{fill:var(--heart);animation:pop .4s}
+#tick ol::before{content:"";position:absolute;left:21%;right:21%;top:14px;border-top:3px dotted #ffffff66}
+#tick p{margin:6px 0 0;font-size:14px}
+@keyframes pop{50%{transform:scale(1.35)}}
 #first{background:#ffb0cd;color:var(--ink);font-size:18px;padding:13px 26px;min-height:52px;border-radius:26px;margin-top:16px}#first:hover{background:#ffc6da}
 .turn{color:var(--ink);max-width:560px;margin:16px auto 0;background:#fff;border-radius:28px;padding:18px 20px}
 .turn p{margin:0 0 12px}.turn button{background:var(--heart);color:#fff}.turn button:hover{background:#1a43cf}
@@ -101,6 +110,7 @@ button,.btn{cursor:pointer}
   <h1>Psst</h1>
   <p id="sub">Press the heart to send a notification to their phone.</p>
   <div id="people" role="group" aria-label="Who to boop"></div>
+  <div id="streak" hidden><b></b><span></span></div>
   <button id="first" hidden>Connect with someone</button>
   <div class="turn" id="turn" hidden><p id="why"></p><button id="on">Turn on notifications</button>
     <ol id="ios" hidden><li>Tap the Share button in Safari</li><li>Choose Add to Home Screen</li><li>Open Psst from your Home Screen and tap Turn on notifications</li></ol></div>
@@ -130,6 +140,7 @@ button,.btn{cursor:pointer}
     </svg>
   </button></div>
   <div id="status" role="status"></div>
+  <div id="tick" hidden><ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C1 14 2 4 8 4c2 0 4 2 4 4 0-2 2-4 4-4 6 0 7 10-4 17z"/></svg><span>Sent</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C1 14 2 4 8 4c2 0 4 2 4 4 0-2 2-4 4-4 6 0 7 10-4 17z"/></svg><span>Delivered</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C1 14 2 4 8 4c2 0 4 2 4 4 0-2 2-4 4-4 6 0 7 10-4 17z"/></svg><span>Seen</span></li></ol><p></p></div>
   <div class="note"><input id="msg" maxlength="140" aria-label="Your message" placeholder="Write a message, or just send a heart"></div>
   <div class="picks" id="picks"></div>
   <div class="emo"><p id="emolabel">Pick up to 4 emojis for the shower</p><div id="emos" role="group" aria-labelledby="emolabel"><input id="own" maxlength="24" placeholder="Your own" aria-label="Add your own emoji"></div></div>
@@ -169,6 +180,7 @@ h2{font-size:clamp(23px,4vw,31px)}
   </ol>
   <details class="old"><summary>Connect with a link instead</summary><p>Send it privately. Opening it joins your two hearts together.</p><input id="url" readonly aria-label="Your private link"><button class="go" id="link">Copy the link</button></details>
   <p id="ready" role="status"></p>
+  <div class="mk" id="app" hidden><img src="icon-192.png" alt="" style="border-radius:18px"><p><b>Get Psst as an app</b><br>It gets its own icon, and its own place in your phone's notification settings for changing the sound.</p><button class="go" id="install">Install Psst</button></div>
   <div class="mk"><img src="buttons/4-happy-octopus.png" alt=""><p><b>Boop from your home screen</b><br>Make an Android button for each person, with its own picture and message.</p><a class="btn go" href="button.html">Make a button</a></div>
 </div></section>
 
@@ -302,17 +314,52 @@ if(can)navigator.serviceWorker.addEventListener('message',async e=>{
     li.textContent=message;t.textContent=(p&&st.people.length>1||p?.name?Psst.label(st,p)+', ':'')+new Date(at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
     li.append(t);$('log').prepend(li);$('none').hidden=true;
     while($('log').children.length>8)$('log').lastChild.remove();
+    if(room===me.code)check();
   }
   unseen();
 });
 
 async function check(){
   const p=me;
-  try{const n=(await api('status')).ready;
+  try{const d=await api('status'),n=d.ready;
     if(p!==me)return;
+    drawTick(d.last);drawStreak(d.streak);
     if(n&&p.auto){delete p.auto;save()}
     $('ready').textContent=n?`Connected: ${n===1?'1 device':n+' devices'} will get your hearts.`:`${p.name||'Nobody'} ${p.name?"isn't":'is'} connected yet.`;
   }catch{if(p===me)$('ready').textContent=''}
+}
+
+// Sent, Delivered, Seen
+const clock=t=>{const d=new Date(t),o={hour:'numeric',minute:'2-digit'};return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString([],o):d.toLocaleString([],{day:'numeric',month:'short',...o})};
+let following=0;
+function drawTick(l){
+  $('tick').hidden=!l;if(!l)return;
+  const step=l.seen?3:l.delivered?2:1,who=me.name||'their phone';
+  $('tick').querySelectorAll('li').forEach((li,i)=>li.classList.toggle('on',i<step));
+  $('tick').querySelector('p').textContent=step===3?`${me.name||'They'} saw it, ${clock(l.seen)}`:step===2?`Reached ${me.name?me.name+"'s phone":who}, ${clock(l.delivered)}`:
+    Date.now()-new Date(l.sent)<45000?`Waiting for ${me.name?me.name+"'s phone":who}…`:`Sent ${clock(l.sent)}, but ${me.name?me.name+"'s phone":who} hasn't confirmed it. It may be off, or need to open Psst once.`;
+}
+function follow(){ // watch the newest boop for a minute after sending
+  clearInterval(following);let n=0;const p=me;
+  following=setInterval(async()=>{
+    if(++n>20||p!==me){clearInterval(following);return}
+    if(document.hidden)return;
+    try{const d=await api('status');if(p!==me)return;drawTick(d.last);drawStreak(d.streak);if(d.last?.seen)clearInterval(following)}catch{}
+  },3000);
+}
+async function markSeen(){
+  if(document.hidden||!('caches' in window))return;
+  try{const c=await caches.open('psst'),r=await c.match('unread');if(!r)return;
+    const rooms=await r.json();await c.delete('unread');
+    for(const [code,side] of Object.entries(rooms))api('seen',{},{code,side}).catch(()=>{});
+  }catch(e){console.error(e)}
+}
+// Days in a row that you both booped
+function drawStreak(k){
+  const quiet=!k||(!k.n&&!k.me&&!k.them);$('streak').hidden=quiet;if(quiet)return;
+  const name=me.name||'them',both=k.me&&k.them;
+  $('streak').querySelector('b').textContent=k.n?`🔥 ${k.n} day streak`:'Start a streak';
+  $('streak').querySelector('span').textContent=both?'You both booped today':k.me?`Waiting for ${name} to boop today`:k.them?`${me.name||'They'} booped today. Your turn!`:'Boop each other today to keep it';
 }
 
 // People
@@ -330,7 +377,7 @@ function drawPeople(){
 }
 function choose(code){
   const p=st.people.find(p=>p.code===code);if(!p)return;
-  me=p;st.cur=code;save();$('pname').value=me.name;say('');$('ready').textContent='';drawPeople();card();check();
+  me=p;st.cur=code;save();$('pname').value=me.name;say('');$('ready').textContent='';clearInterval(following);drawTick(null);drawStreak(null);drawPeople();card();check();
 }
 // Connecting with a 6-digit code
 const pair=$('pair');let ticking=0,polling=0;
@@ -436,6 +483,7 @@ function shower(list,mine){
 }
 // Hearts that arrived while nobody was looking wait here until the page is on screen
 async function unseen(){
+  markSeen();
   if(document.hidden||!('caches' in window))return;
   try{
     const c=await caches.open('psst'),r=await c.match('unseen');
@@ -477,7 +525,7 @@ async function send(){
   busy=true;$('boop').setAttribute('aria-disabled','true');say('Sending…');
   try{
     const d=await api('boop',{message:$('msg').value.trim(),emoji:[...picked],from:st.mine||''});
-    if(d.sent){say((me.name?`Heart sent to ${me.name}!`:'Heart sent!')+(st.mine?'':' Add your name below so they know it\'s you.'));$('msg').value='';$('boop').classList.add('yay');shower(picked.size?[...picked]:['💙'],true);navigator.vibrate?.(40)}
+    if(d.sent){say((me.name?`Heart sent to ${me.name}!`:'Heart sent!')+(st.mine?'':' Add your name below so they know it\'s you.'));$('msg').value='';$('boop').classList.add('yay');shower(picked.size?[...picked]:['💙'],true);navigator.vibrate?.(40);follow()}
     else if(!d.ready)say(me.side===1?`${me.name?me.name+" isn't":'Nobody is'} connected yet. Connect with a code first.`:`${They()} ${me.name?'needs':'need'} to turn on notifications first.`);
     else say("That didn't reach their phone. Try again in a minute.");
     check();
@@ -505,6 +553,11 @@ $('fresh').onclick=async()=>{
   if(!st.people.length)st.people.push(Psst.make());
   choose(st.people[0].code);if(on)join().catch(console.error);
 };
+// Installing Psst as its own app (Chrome and Edge offer this)
+let offer=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;$('app').hidden=false});
+addEventListener('appinstalled',()=>{offer=null;$('app').hidden=true;say('Psst is installed. Look for its icon on your phone')});
+$('install').onclick=async()=>{if(!offer)return;offer.prompt();await offer.userChoice;offer=null;$('app').hidden=true};
 addEventListener('hashchange',()=>location.reload());
 addEventListener('visibilitychange',()=>{if(!document.hidden){check();unseen()}});
 

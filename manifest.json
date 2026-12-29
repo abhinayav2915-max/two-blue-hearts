@@ -1,4 +1,7 @@
 {
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "name": "Psst",
   "short_name": "Psst",
   "description": "Press the blue heart to send a notification.",
@@ -15,6 +18,23 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "orientation": "portrait-primary",
+  "shortcuts": [
+    {
+      "name": "Make a boop button",
+      "url": "button.html"
+    },
+    {
+      "name": "Test notifications",
+      "url": "test.html"
     }
   ]
 }
